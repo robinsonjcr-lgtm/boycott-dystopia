@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141418"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="test.css"><title>Autoplay test, page 1</title></head>
+<body data-page="1"><main>
+<h1>Autoplay test, page 1</h1>
+<p class="sub">A test page with a beep only, no podcast audio. It tries to start sound by itself the moment it opens and shows what your browser allowed.</p>
+<div class="card">
+ <div class="row"><span class="k">Your device</span><span class="v" id="dev">…</span></div>
+ <div class="row"><span class="k">A. Sound started by itself</span><span class="v wait" id="sound">checking…</span></div>
+ <div class="row"><span class="k">B. Silent video started by itself <video id="vid" src="test-video.mp4" muted playsinline loop preload="auto"></video></span><span class="v wait" id="muted">checking…</span></div>
+ <div class="row"><span class="k">B2. Video turned its own sound on</span><span class="v wait" id="unmute">checking…</span></div>
+ <div class="row"><span class="k">C. Sound engine running</span><span class="v wait" id="webaudio">checking…</span></div>
+ <div class="row"><span class="k">D. One tap anywhere started it</span><span class="v wait" id="tap">only if A says NO</span></div>
+</div>
+<div class="tapnote" id="tapnote">Your browser blocked sound on open. Tap any empty spot on this page once to see what one tap does.</div>
+<audio id="snd" src="test-sound.mp3" preload="auto"></audio>
+<a class="btn" href="page2.html">Next test: tap here to go to page 2</a>
+<button class="btn ghost" id="copy">Copy my results</button>
+<div class="card small">
+ <b>How to run it</b>
+ <ol>
+  <li>Open this link fresh, from a text or email. Read A to D.</li>
+  <li>Tap the red button. Page 2 checks whether your tap carries over to the next page.</li>
+  <li>Don't touch anything on page 2. It moves itself to page 3, which checks whether sound keeps playing with no tap at all.</li>
+  <li>Android: in Chrome's menu (three dots) pick "Add to Home screen" or "Install app". Then open it from the new icon and read A again.</li>
+ </ol>
+ This page sends nothing anywhere. Built by Claude for Joe's private podcast tests.
+</div>
+</main><script src="test.js"></script></body></html>

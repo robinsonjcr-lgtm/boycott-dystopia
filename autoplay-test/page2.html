@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141418"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="test.css"><title>Autoplay test, page 2</title></head>
+<body data-page="2"><main>
+<h1>Autoplay test, page 2</h1>
+<p class="sub">You got here by tapping a link on the same site. Does that tap let this page start sound by itself?</p>
+<div class="card">
+ <div class="row"><span class="k">Your device</span><span class="v" id="dev">…</span></div>
+ <div class="row"><span class="k">A. Sound started by itself</span><span class="v wait" id="sound">checking…</span></div>
+ <div class="row"><span class="k">C. Sound engine running</span><span class="v wait" id="webaudio">checking…</span></div>
+ <div class="row"><span class="k">D. One tap anywhere started it</span><span class="v wait" id="tap">only if A says NO</span></div>
+</div>
+<div class="tapnote" id="tapnote">Blocked. For this test, don't tap: page 3 opens by itself in a few seconds.</div>
+<audio id="snd" src="test-sound.mp3" preload="auto"></audio>
+<p class="sub">Page 3 opens by itself in <b id="count">9</b> seconds. Don't touch anything.</p>
+<button class="btn ghost" id="copy">Copy my results</button>
+</main><script src="test.js"></script></body></html>
