@@ -1,0 +1,362 @@
+{
+ "server": "Mock ad server v4 (Dec 12, 2026). A file on this page standing in for a real ad server. Test ads only, not real campaigns.",
+ "request": "Each ad break sends its own request, with the same fields as an audio ad tag on Google Ad Manager: ads/ads.json?ad_type=audio&vpos=midroll&min_ad_duration=<ms>&max_ad_duration=<ms>&cust_params=sponsor%3D<sponsor>%26part%3D<N>%26slot%3D<15 or 30>%26pos%3D<1st, 2nd ... slot of that length>&correlator=<time>. A plain web host ignores the fields after the ?, so the page makes the choice below the way a real ad server would.",
+ "sponsor_marker": "The intro of Part 1 names the sponsor ('Sponsored by Perplexity.'). The page sends that sponsor with every ad request, so every break pulls that sponsor's ads. Change the sponsor and every break asks for the new sponsor's ads.",
+ "slot_plan": "Set per podcast in the page (show settings). This podcast: 30 second slots in Parts 3, 6 and 9, 15 seconds everywhere else. Each slot allows 2.5 s extra for the music lead-in and the chime.",
+ "choice": "For each break: only ads whose length fits the slot and whose advertiser fits the slot (sponsor slot = the intro sponsor; open slot = anyone else); an ad made for that part first, then the advertiser heard least so far; never an ad already played. Until the new ads are recorded, a break with no such ad gets its part's own approved ad, marked interim.",
+ "breaks": [
+  {
+   "part": 1,
+   "cue": 51.6903,
+   "podcast_seconds": 195.84
+  },
+  {
+   "part": 2,
+   "cue": 49.9681,
+   "podcast_seconds": 175.832
+  },
+  {
+   "part": 3,
+   "cue": 44.1868,
+   "podcast_seconds": 166.871
+  },
+  {
+   "part": 4,
+   "cue": 47.4705,
+   "podcast_seconds": 184.054
+  },
+  {
+   "part": 5,
+   "cue": 41.821,
+   "podcast_seconds": 141.996
+  },
+  {
+   "part": 6,
+   "cue": 45.5241,
+   "podcast_seconds": 170.78
+  },
+  {
+   "part": 7,
+   "cue": 59.5104,
+   "podcast_seconds": 175.878
+  },
+  {
+   "part": 8,
+   "cue": 47.7535,
+   "podcast_seconds": 230.552
+  },
+  {
+   "part": 9,
+   "cue": 47.8916,
+   "podcast_seconds": 193.956
+  },
+  {
+   "part": 10,
+   "cue": 45.2901,
+   "podcast_seconds": 177.985
+  }
+ ],
+ "creatives": [
+  {
+   "id": "pplx-test-part-01",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 1,
+   "length_class": 15,
+   "duration": 14.898,
+   "file": "ads/ad-part-01-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-02",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 2,
+   "length_class": 15,
+   "duration": 17.238,
+   "file": "ads/ad-part-02-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-03",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 3,
+   "length_class": 15,
+   "duration": 15.93,
+   "file": "ads/ad-part-03-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-04",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 4,
+   "length_class": 30,
+   "duration": 27.388,
+   "file": "ads/ad-part-04-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-05",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 5,
+   "length_class": 15,
+   "duration": 16.023,
+   "file": "ads/ad-part-05-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-06",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 6,
+   "length_class": 15,
+   "duration": 14.631,
+   "file": "ads/ad-part-06-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-07",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 7,
+   "length_class": 15,
+   "duration": 16.367,
+   "file": "ads/ad-part-07-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-08",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 8,
+   "length_class": 15,
+   "duration": 19.481,
+   "file": "ads/ad-part-08-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-09",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 9,
+   "length_class": 15,
+   "duration": 15.171,
+   "file": "ads/ad-part-09-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "pplx-test-part-10",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 10,
+   "length_class": 15,
+   "duration": 15.043,
+   "file": "ads/ad-part-10-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "orderlymeds-15",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "orderlymeds-15b",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "orderlymeds-30",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 30,
+   "duration": 22.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "orderlymeds-30b",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 30,
+   "duration": 22.4,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "lenovo-15",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 15,
+   "duration": 12.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "lenovo-15b",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 15,
+   "duration": 12.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "lenovo-30",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 30,
+   "duration": 23.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "lenovo-30b",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 30,
+   "duration": 22.4,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "betr-15",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "betr-15b",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "betr-30",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 30,
+   "duration": 26.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "betr-30b",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.6,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "public-15",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 15,
+   "duration": 12.8,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "public-15b",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "public-30",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 30,
+   "duration": 26.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "public-30b",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.2,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "perplexity-p04-15",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 4,
+   "length_class": 15,
+   "duration": 12.8,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "perplexity-p03-30",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 3,
+   "length_class": 30,
+   "duration": 24.4,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "perplexity-p06-30",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 6,
+   "length_class": 30,
+   "duration": 22.8,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  },
+  {
+   "id": "perplexity-p09-30",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 9,
+   "length_class": 30,
+   "duration": 24.0,
+   "file": null,
+   "status": "not recorded yet; duration is an estimate"
+  }
+ ],
+ "slot_rule": "The sponsor named in the intro gets the 1st and 2nd 15 s slots and the 1st and 2nd 30 s slots (this podcast: Parts 1 and 2, Parts 3 and 6). Every other slot (Parts 4, 5, 7, 8, 10 and the Part 9 30 s slot) goes to the other advertisers. Never the same ad twice."
+}
