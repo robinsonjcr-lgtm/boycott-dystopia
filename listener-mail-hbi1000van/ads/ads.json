@@ -243,9 +243,9 @@
    "advertiser": "Betr",
    "part": null,
    "length_class": 15,
-   "duration": 16.752,
-   "file": null,
-   "status": "not recorded yet; duration is an estimate"
+   "duration": 16.536,
+   "file": "ads/betr-15-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
   },
   {
    "id": "betr-15b",
@@ -253,9 +253,9 @@
    "advertiser": "Betr",
    "part": null,
    "length_class": 15,
-   "duration": 15.936,
-   "file": null,
-   "status": "not recorded yet; duration is an estimate"
+   "duration": 15.84,
+   "file": "ads/betr-15b-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
   },
   {
    "id": "betr-30",
@@ -273,9 +273,9 @@
    "advertiser": "Betr",
    "part": null,
    "length_class": 30,
-   "duration": 27.264,
-   "file": null,
-   "status": "not recorded yet; duration is an estimate"
+   "duration": 27.096,
+   "file": "ads/betr-30b-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
   },
   {
    "id": "public-15",
