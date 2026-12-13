@@ -2,8 +2,8 @@
  "server": "Mock ad server v5 (Dec 12, 2026). A file on this page standing in for a real ad server. Test ads only, not real campaigns.",
  "request": "Each ad break sends its own request, with the same fields as an audio ad tag on Google Ad Manager: ads/ads.json?ad_type=audio&vpos=midroll&min_ad_duration=<ms>&max_ad_duration=<ms>&cust_params=sponsor%3D<sponsor>%26part%3D<N>%26slot%3D<15 or 30>%26pos%3D<1st, 2nd ... slot of that length>&correlator=<time>. A plain web host ignores the fields after the ?, so the page makes the choice below the way a real ad server would.",
  "sponsor_marker": "The intro of Part 1 ends 'Sponsored by <sponsor>.' The page sends that sponsor with every ad request, so the sponsor slots pull that sponsor's ads. There is a Part 1 intro for each of the five sponsors (Perplexity, OrderlyMeds, Lenovo, Betr, Public); to try one, add ?sponsor=lenovo (or orderlymeds, betr, public) to the page link.",
- "slot_plan": "Set per podcast in the page (show settings). This podcast: 30 second slots in Parts 3, 6 and 9, 15 seconds everywhere else. Each request allows 3.5 s over the slot length for the music lead-in and the chime: 15 s slots take ads from 5 to 18.5 s, 30 s slots from 18.5 to 33.5 s.",
- "choice": "For each break: only ads whose length fits the slot and whose advertiser fits the slot (sponsor slot = the intro sponsor; open slot = anyone else); an ad made for that part first, then the advertiser heard least so far; never an ad already played. If no ad fits, the part's own Perplexity ad plays, marked interim.",
+ "slot_plan": "Set per podcast in the page (show settings). This podcast: 30 second slots in Parts 3, 6 and 9, 15 seconds everywhere else. Ad lengths are firm (Joe, Dec 12, 2026): a 15 s slot takes ads from 5 to 15.0 s, a 30 s slot takes ads from 20 up to 30.0 s, music lead-in and chime included. The lead-in line before the ad is not counted.",
+ "choice": "For each break: only ads whose length fits the slot and whose advertiser fits the slot (sponsor slot = the intro sponsor; open slot = anyone else); an ad made for that part first, then the advertiser heard least so far; never an ad already played. If no ad fits, the part's own Perplexity ad plays, marked interim, but only if it also fits the slot length; otherwise the break is skipped.",
  "breaks": [
   {
    "part": 1,
@@ -83,8 +83,8 @@
    "advertiser": "Perplexity",
    "part": 3,
    "length_class": 15,
-   "duration": 15.93,
-   "file": "ads/ad-part-03-m80.mp3",
+   "duration": 14.952,
+   "file": "ads/ad-part-03-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -103,8 +103,8 @@
    "advertiser": "Perplexity",
    "part": 5,
    "length_class": 15,
-   "duration": 16.023,
-   "file": "ads/ad-part-05-m80.mp3",
+   "duration": 14.928,
+   "file": "ads/ad-part-05-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -123,8 +123,8 @@
    "advertiser": "Perplexity",
    "part": 7,
    "length_class": 15,
-   "duration": 16.367,
-   "file": "ads/ad-part-07-m80.mp3",
+   "duration": 14.784,
+   "file": "ads/ad-part-07-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -143,8 +143,8 @@
    "advertiser": "Perplexity",
    "part": 9,
    "length_class": 15,
-   "duration": 15.171,
-   "file": "ads/ad-part-09-m80.mp3",
+   "duration": 14.184,
+   "file": "ads/ad-part-09-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -153,8 +153,8 @@
    "advertiser": "Perplexity",
    "part": 10,
    "length_class": 15,
-   "duration": 15.043,
-   "file": "ads/ad-part-10-m80.mp3",
+   "duration": 14.064,
+   "file": "ads/ad-part-10-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -243,8 +243,8 @@
    "advertiser": "Betr",
    "part": null,
    "length_class": 15,
-   "duration": 16.536,
-   "file": "ads/betr-15-m80.mp3",
+   "duration": 14.976,
+   "file": "ads/betr-15-v4-m80.mp3",
    "status": "recorded (second take: the first said \"Bet\")"
   },
   {
@@ -253,8 +253,8 @@
    "advertiser": "Betr",
    "part": null,
    "length_class": 15,
-   "duration": 15.84,
-   "file": "ads/betr-15b-m80.mp3",
+   "duration": 14.808,
+   "file": "ads/betr-15b-v4-m80.mp3",
    "status": "recorded (second take: the first said \"Bet\")"
   },
   {
@@ -283,8 +283,8 @@
    "advertiser": "Public",
    "part": null,
    "length_class": 15,
-   "duration": 15.024,
-   "file": "ads/public-15-m80.mp3",
+   "duration": 13.992,
+   "file": "ads/public-15-v4-m80.mp3",
    "status": "recorded"
   },
   {
@@ -293,8 +293,8 @@
    "advertiser": "Public",
    "part": null,
    "length_class": 15,
-   "duration": 15.384,
-   "file": "ads/public-15b-m80.mp3",
+   "duration": 14.352,
+   "file": "ads/public-15b-v4-m80.mp3",
    "status": "recorded"
   },
   {
