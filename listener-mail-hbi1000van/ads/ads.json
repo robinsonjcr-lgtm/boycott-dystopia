@@ -358,5 +358,80 @@
    "status": "recorded"
   }
  ],
- "slot_rule": "The sponsor named in the intro gets the 1st and 2nd 15 s slots and the 1st and 2nd 30 s slots (this podcast: Parts 1 and 2, Parts 3 and 6). Every other slot (Parts 4, 5, 7, 8, 10 and the Part 9 30 s slot) goes to the other advertisers. Never the same ad twice."
+ "slot_rule": "The sponsor named in the intro gets the 1st and 2nd 15 s slots and the 1st and 2nd 30 s slots (this podcast: Parts 1 and 2, Parts 3 and 6). Every other slot (Parts 4, 5, 7, 8, 10 and the Part 9 30 s slot) goes to the other advertisers. Never the same ad twice.",
+ "lead_ins": {
+  "rule": "Show-owned lead-in before each ad break (Joe, Dec 12, 2026). Lead-in N plays before the ad in Part N, joined to the front of the chosen ad as one file. It plays only when an ad plays, and it does not count toward the slot length. Voice: Maya.",
+  "list": [
+   {
+    "part": 1,
+    "id": "lead-in-01",
+    "text": "Right back after this.",
+    "file": "ads/lead-ins/lead-in-01-v1.mp3",
+    "duration": 1.824
+   },
+   {
+    "part": 2,
+    "id": "lead-in-02",
+    "text": "Quick break. Then more.",
+    "file": "ads/lead-ins/lead-in-02-v1.mp3",
+    "duration": 2.112
+   },
+   {
+    "part": 3,
+    "id": "lead-in-03",
+    "text": "Don't go anywhere.",
+    "file": "ads/lead-ins/lead-in-03-v1.mp3",
+    "duration": 1.512
+   },
+   {
+    "part": 4,
+    "id": "lead-in-04",
+    "text": "Hold that thought. Back shortly.",
+    "file": "ads/lead-ins/lead-in-04-v1.mp3",
+    "duration": 2.328
+   },
+   {
+    "part": 5,
+    "id": "lead-in-05",
+    "text": "We'll pick this up after the break.",
+    "file": "ads/lead-ins/lead-in-05-v1.mp3",
+    "duration": 2.184
+   },
+   {
+    "part": 6,
+    "id": "lead-in-06",
+    "text": "Stay put. There's more.",
+    "file": "ads/lead-ins/lead-in-06-v1.mp3",
+    "duration": 2.16
+   },
+   {
+    "part": 7,
+    "id": "lead-in-07",
+    "text": "You know the drill. Don't wander off.",
+    "file": "ads/lead-ins/lead-in-07-v1.mp3",
+    "duration": 3.096
+   },
+   {
+    "part": 8,
+    "id": "lead-in-08",
+    "text": "Bills to pay. Back in a moment.",
+    "file": "ads/lead-ins/lead-in-08-v1.mp3",
+    "duration": 3.024
+   },
+   {
+    "part": 9,
+    "id": "lead-in-09",
+    "text": "Brief intermission. Then we continue.",
+    "file": "ads/lead-ins/lead-in-09-v1.mp3",
+    "duration": 2.976
+   },
+   {
+    "part": 10,
+    "id": "lead-in-10",
+    "text": "Back to it in a minute.",
+    "file": "ads/lead-ins/lead-in-10-v1.mp3",
+    "duration": 1.776
+   }
+  ]
+ }
 }
