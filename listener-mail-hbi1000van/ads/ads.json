@@ -73,8 +73,8 @@
    "advertiser": "Perplexity",
    "part": 2,
    "length_class": 15,
-   "duration": 17.238,
-   "file": "ads/ad-part-02-m80.mp3",
+   "duration": 14.496,
+   "file": "ads/ad-part-02-v5-m80.mp3",
    "status": "recorded"
   },
   {
@@ -133,8 +133,8 @@
    "advertiser": "Perplexity",
    "part": 8,
    "length_class": 15,
-   "duration": 19.481,
-   "file": "ads/ad-part-08-m80.mp3",
+   "duration": 14.448,
+   "file": "ads/ad-part-08-v5-m80.mp3",
    "status": "recorded"
   },
   {
@@ -163,8 +163,8 @@
    "advertiser": "OrderlyMeds",
    "part": null,
    "length_class": 15,
-   "duration": 18.072,
-   "file": "ads/orderlymeds-15-m80.mp3",
+   "duration": 14.904,
+   "file": "ads/orderlymeds-15-v5-m80.mp3",
    "status": "recorded"
   },
   {
@@ -173,8 +173,8 @@
    "advertiser": "OrderlyMeds",
    "part": null,
    "length_class": 15,
-   "duration": 18.048,
-   "file": "ads/orderlymeds-15b-m80.mp3",
+   "duration": 14.784,
+   "file": "ads/orderlymeds-15b-v5-m80.mp3",
    "status": "recorded"
   },
   {
@@ -323,8 +323,8 @@
    "advertiser": "Perplexity",
    "part": 4,
    "length_class": 15,
-   "duration": 17.304,
-   "file": "ads/perplexity-p04-15-m80.mp3",
+   "duration": 14.616,
+   "file": "ads/perplexity-p04-15-v5-m80.mp3",
    "status": "recorded"
   },
   {
