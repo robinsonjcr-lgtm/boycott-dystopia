@@ -1,0 +1,338 @@
+{
+ "server": "Mock ad server v5 (Dec 12, 2026; The Builders list Dec 13, 2026). A file on this page standing in for a real ad server. Test ads only, not real campaigns.",
+ "request": "Each ad break sends its own request, with the same fields as an audio ad tag on Google Ad Manager: ads/ads.json?ad_type=audio&vpos=midroll&min_ad_duration=<ms>&max_ad_duration=<ms>&cust_params=sponsor%3D<sponsor>%26part%3D<N>%26slot%3D<15 or 30>%26pos%3D<1st, 2nd ... slot of that length>&correlator=<time>. A plain web host ignores the fields after the ?, so the page makes the choice below the way a real ad server would.",
+ "sponsor_marker": "The intro of Part 1 ends 'Sponsored by <sponsor>.' The page sends that sponsor with every ad request, so the sponsor slots pull that sponsor's ads. This page has a Part 1 intro for Perplexity only.",
+ "slot_plan": "Set per podcast in the page (show settings). This podcast: 30 second slots in Parts 3, 6 and 9, 15 seconds everywhere else. Ad lengths are firm (Joe, Dec 12, 2026): a 15 s slot takes ads from 5 to 15.0 s, a 30 s slot takes ads from 20 up to 30.0 s, music lead-in and chime included. The lead-in line before the ad is not counted.",
+ "choice": "For each break: only ads whose length fits the slot and whose advertiser fits the slot (sponsor slot = the intro sponsor; open slot = anyone else); an ad made for that part first, then the advertiser heard least so far; never an ad already played. If no ad fits, the part's own Perplexity ad plays, marked interim, but only if it also fits the slot length; otherwise the break is skipped.",
+ "breaks": [
+  {
+   "part": 1,
+   "cue": 71.555,
+   "podcast_seconds": 195.312
+  },
+  {
+   "part": 2,
+   "cue": 34.214,
+   "podcast_seconds": 183.72
+  },
+  {
+   "part": 3,
+   "cue": 50.968,
+   "podcast_seconds": 150.096
+  },
+  {
+   "part": 4,
+   "cue": 63.924,
+   "podcast_seconds": 202.56
+  },
+  {
+   "part": 5,
+   "cue": 38.331,
+   "podcast_seconds": 184.872
+  },
+  {
+   "part": 6,
+   "cue": 65.97,
+   "podcast_seconds": 175.44
+  },
+  {
+   "part": 7,
+   "cue": 52.16,
+   "podcast_seconds": 161.616
+  },
+  {
+   "part": 8,
+   "cue": 47.35,
+   "podcast_seconds": 213.144
+  },
+  {
+   "part": 9,
+   "cue": 57.199,
+   "podcast_seconds": 172.704
+  },
+  {
+   "part": 10,
+   "cue": 44.852,
+   "podcast_seconds": 156.0
+  }
+ ],
+ "creatives": [
+  {
+   "id": "builders-pplx-p01-15",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 1,
+   "length_class": 15,
+   "duration": 13.272,
+   "file": "ads/builders-pplx-p01-15-m80.mp3",
+   "status": "recorded (The Builders)"
+  },
+  {
+   "id": "builders-pplx-p02-15",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 2,
+   "length_class": 15,
+   "duration": 13.896,
+   "file": "ads/builders-pplx-p02-15-m80.mp3",
+   "status": "recorded (The Builders)"
+  },
+  {
+   "id": "builders-pplx-p03-30",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 3,
+   "length_class": 30,
+   "duration": 24.144,
+   "file": "ads/builders-pplx-p03-30-m80.mp3",
+   "status": "recorded (The Builders)"
+  },
+  {
+   "id": "builders-pplx-p06-30",
+   "sponsor": "perplexity",
+   "advertiser": "Perplexity",
+   "part": 6,
+   "length_class": 30,
+   "duration": 23.136,
+   "file": "ads/builders-pplx-p06-30-m80.mp3",
+   "status": "recorded (The Builders)"
+  },
+  {
+   "id": "orderlymeds-15",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.904,
+   "file": "ads/orderlymeds-15-v5-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "orderlymeds-15b",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.784,
+   "file": "ads/orderlymeds-15b-v5-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "orderlymeds-30",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.104,
+   "file": "ads/orderlymeds-30-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "orderlymeds-30b",
+   "sponsor": "orderlymeds",
+   "advertiser": "OrderlyMeds",
+   "part": null,
+   "length_class": 30,
+   "duration": 26.088,
+   "file": "ads/orderlymeds-30b-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "lenovo-15",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.928,
+   "file": "ads/lenovo-15-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "lenovo-15b",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.28,
+   "file": "ads/lenovo-15b-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "lenovo-30",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 30,
+   "duration": 27.288,
+   "file": "ads/lenovo-30-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "lenovo-30b",
+   "sponsor": "lenovo",
+   "advertiser": "Lenovo",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.416,
+   "file": "ads/lenovo-30b-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "betr-15",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.976,
+   "file": "ads/betr-15-v4-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
+  },
+  {
+   "id": "betr-15b",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.808,
+   "file": "ads/betr-15b-v4-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
+  },
+  {
+   "id": "betr-30",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 30,
+   "duration": 26.712,
+   "file": "ads/betr-30-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "betr-30b",
+   "sponsor": "betr",
+   "advertiser": "Betr",
+   "part": null,
+   "length_class": 30,
+   "duration": 27.096,
+   "file": "ads/betr-30b-m80.mp3",
+   "status": "recorded (second take: the first said \"Bet\")"
+  },
+  {
+   "id": "public-15",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 15,
+   "duration": 13.992,
+   "file": "ads/public-15-v4-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "public-15b",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 15,
+   "duration": 14.352,
+   "file": "ads/public-15b-v4-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "public-30",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.608,
+   "file": "ads/public-30-m80.mp3",
+   "status": "recorded"
+  },
+  {
+   "id": "public-30b",
+   "sponsor": "public",
+   "advertiser": "Public",
+   "part": null,
+   "length_class": 30,
+   "duration": 25.272,
+   "file": "ads/public-30b-m80.mp3",
+   "status": "recorded"
+  }
+ ],
+ "slot_rule": "The sponsor named in the intro gets the 1st and 2nd 15 s slots and the 1st and 2nd 30 s slots (this podcast: Parts 1 and 2, Parts 3 and 6). Every other slot (Parts 4, 5, 7, 8, 10 and the Part 9 30 s slot) goes to the other advertisers. Never the same ad twice.",
+ "lead_ins": {
+  "rule": "Show-owned lead-in before each ad break (Joe, Dec 12, 2026). Lead-in N plays before the ad in Part N, joined to the front of the chosen ad as one file. It plays only when an ad plays, and it does not count toward the slot length. Voice: Maya. v2: the ad's own low music bed swells in under the line and runs straight into the ad's bed.",
+  "list": [
+   {
+    "part": 1,
+    "id": "lead-in-01",
+    "text": "Right back after this.",
+    "file": "ads/lead-ins/lead-in-01-v2.mp3",
+    "duration": 2.064
+   },
+   {
+    "part": 2,
+    "id": "lead-in-02",
+    "text": "Quick break. Then more.",
+    "file": "ads/lead-ins/lead-in-02-v2.mp3",
+    "duration": 2.352
+   },
+   {
+    "part": 3,
+    "id": "lead-in-03",
+    "text": "Don't go anywhere.",
+    "file": "ads/lead-ins/lead-in-03-v2.mp3",
+    "duration": 1.752
+   },
+   {
+    "part": 4,
+    "id": "lead-in-04",
+    "text": "Hold that thought. Back shortly.",
+    "file": "ads/lead-ins/lead-in-04-v2.mp3",
+    "duration": 2.568
+   },
+   {
+    "part": 5,
+    "id": "lead-in-05",
+    "text": "We'll pick this up after the break.",
+    "file": "ads/lead-ins/lead-in-05-v2.mp3",
+    "duration": 2.448
+   },
+   {
+    "part": 6,
+    "id": "lead-in-06",
+    "text": "Stay put. There's more.",
+    "file": "ads/lead-ins/lead-in-06-v2.mp3",
+    "duration": 2.4
+   },
+   {
+    "part": 7,
+    "id": "lead-in-07",
+    "text": "You know the drill. Don't wander off.",
+    "file": "ads/lead-ins/lead-in-07-v2.mp3",
+    "duration": 3.336
+   },
+   {
+    "part": 8,
+    "id": "lead-in-08",
+    "text": "Bills to pay. Back in a moment.",
+    "file": "ads/lead-ins/lead-in-08-v2.mp3",
+    "duration": 3.264
+   },
+   {
+    "part": 9,
+    "id": "lead-in-09",
+    "text": "Brief intermission. Then we continue.",
+    "file": "ads/lead-ins/lead-in-09-v2.mp3",
+    "duration": 3.216
+   },
+   {
+    "part": 10,
+    "id": "lead-in-10",
+    "text": "Back to it in a minute.",
+    "file": "ads/lead-ins/lead-in-10-v2.mp3",
+    "duration": 2.04
+   }
+  ]
+ },
+ "how": " Cue moved 0.30 s earlier (Dec 12, 11:30 PM ET), into the digital silence before the old cue, so the lead-in's music swell starts right after the hosts' last sound."
+}
