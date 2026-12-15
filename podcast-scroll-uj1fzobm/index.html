@@ -79,6 +79,9 @@ section{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop
 .rl label{font-size:12px;font-weight:600;margin-top:-10px}
 .bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:#fff3}.bar i{display:block;height:100%;width:0;background:#fff}
 .tap{position:absolute;inset:0;z-index:1;cursor:pointer}
+.adc{display:none;position:absolute;z-index:3;left:16px;top:calc(max(12px,env(safe-area-inset-top)) + 60px);background:#ffd400;color:#000;font:800 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:99px}
+section.adnow .adc{display:block}
+body.adplay .bar i,body.adplay .cbar i,body.adplay .pline i{background:#ffd400}
 .gmk{position:absolute;z-index:3;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 56px);width:60px;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.45);container-type:inline-size;background:#c6002a;overflow:hidden;pointer-events:none}
 .gmk .gmi{display:flex;flex-direction:column;align-items:center;padding:12cqw 8cqw 11cqw}
 .gmk img{display:block;width:76%;height:auto}
@@ -118,7 +121,7 @@ body.bar #pbar{display:flex;align-items:center;gap:10px}
 <div class="top"><span>Monday, December 14, 2026</span><span>Late edition</span></div>
 <h1>The New York Gazette</h1>
 <nav class="sec" aria-label="Sections"><span>World</span><span>Business</span><span>Technology</span><span>Science</span><span>Opinion</span><span>Arts</span></nav>
-<p class="mock">Mock newspaper page for an ad demo. Stories are sample text, not real reporting.</p>
+<p class="mock">Mock newspaper page for an ad demo. Stories are sample text, not real reporting. All ads are test ads, not real campaigns by OpenAI or anyone else, and the podcast hosts do not endorse them.</p>
 </header>
 <div class="grid">
 <article class="lead">
@@ -179,7 +182,7 @@ feed.innerHTML=P.map((p,i)=>`<section id="part-${i+1}" data-i="${i}"><div class=
 <div class="tb">${btn('back','back','Back to the newspaper')}<div><b>TECHSTUFF</b><small>Week in Tech</small></div><span class="n">${i+1} / 10</span>${btn('min','down','Minimize')}</div>
 <div class="bot"><span class="chip">PART ${i+1} OF 10</span><h2><span>${esc(p[0])}</span></h2><p>${esc(p[1])}</p><div class="who">Oz Woloshyn with Reed, Nitasha &amp; Taylor · ${p[2]}</div><a class="dl" href="https://www.iheart.com/podcast/105-techstuff-26941194/episode/is-anthropics-good-guy-era-over-week-in-tech-351966340/" target="_blank" rel="noopener" aria-label="Download the full episode on the iHeartRadio app. Leaves this page."><img src="img/iheart-badge.webp" alt="">Download the full episode<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><div class="gmk" aria-hidden="true"><span class="gmi"><img src="img/iheart-badge.webp" alt=""><span class="gmt">Guaranteed<br>Human</span></span></div>
 <div class="rl">${btn('toggle','play','Play','pl')}${btn('next','next','Next part')}<label>Next</label></div>
-<div class="bar"><i></i></div>${i<9?'<div class="hint">Swipe up · Part '+(i+2)+'</div>':'<div class="hint">Last part · swipe down to go back</div>'}</div></section>`).join('');
+<span class="adc" aria-live="polite">Ad · OpenAI · <b>0:30</b></span><div class="bar"><i></i></div>${i<9?'<div class="hint">Swipe up · Part '+(i+2)+'</div>':'<div class="hint">Last part · swipe down to go back</div>'}</div></section>`).join('');
 const S=[...feed.children];
 // middle size: floating card; smallest: player bar
 $('card').innerHTML=`<img class="pan" alt=""><div class="tap" data-act="max" title="Maximize"></div><div class="ctl">${btn('min','down','Minimize')}${btn('max','up','Maximize')}</div><div class="cb"><small>TECHSTUFF · <span class="cn"></span></small><div class="ct"></div>${btn('toggle','play','Play','pl')}</div><div class="cbar"><i></i></div>`;
@@ -188,8 +191,8 @@ let cur=0,want=false,mode='none';
 const pos=(c,f)=>Math.max(0,Math.min(100,100*(c/100-f/2)/(1-f)));
 function aimBox(el,i){const f=Math.min(1,(el.clientWidth/el.clientHeight)/(16/9));if(!el.clientWidth||f>=1)return;const d=100*f*.35;el.style.setProperty('--a',pos(C[i]-d,f)+'%');el.style.setProperty('--b',pos(C[i]+d,f)+'%')}
 function aim(){S.forEach((s,i)=>aimBox(s.querySelector('.ph'),i));aimBox($('card'),cur)}
-function fill(){const c=$('card');c.querySelector('img').src=img(cur);c.querySelector('.cn').textContent='Part '+(cur+1)+' of 10';c.querySelector('.ct').textContent=P[cur][0];
- const b=$('pbar');b.querySelector('img').src=img(cur);b.querySelector('img').style.objectPosition=C[cur]+'% 50%';b.querySelector('b').textContent='Part '+(cur+1)+': '+P[cur][0];aimBox(c,cur)}
+function fill(){const c=$('card');c.querySelector('img').src=img(cur);c.querySelector('.cn').textContent=adOn?'Ad · OpenAI':'Part '+(cur+1)+' of 10';c.querySelector('.ct').textContent=adOn?'Back in a moment':P[cur][0];
+ const b=$('pbar');b.querySelector('img').src=img(cur);b.querySelector('img').style.objectPosition=C[cur]+'% 50%';b.querySelector('b').textContent=adOn?'Ad · OpenAI · Part '+(cur+1)+' back in a moment':'Part '+(cur+1)+': '+P[cur][0];aimBox(c,cur)}
 function ui(){const on=!au.paused;document.querySelectorAll('[data-act=toggle].ib').forEach(b=>{const s=b.closest('section'),mine=!s||+s.dataset.i===cur;b.innerHTML=sv(mine&&on?'pause':'play');b.setAttribute('aria-label',mine&&on?'Pause':'Play')})}
 function setMode(m){mode=m;document.body.classList.remove('full','card','bar');if(m!=='none')document.body.classList.add(m);
  if(m==='full'){S[cur].scrollIntoView({behavior:'instant'});aim()}fill();if(m==='card')aimBox($('card'),cur);
@@ -199,6 +202,11 @@ function setMode(m){mode=m;document.body.classList.remove('full','card','bar');i
 // (from memory if it has arrived, otherwise streamed straight away so there is no wait).
 const HP=[9.595,12.215,9.48,9.62,9.365,8.1,9.28,6.015,6.35,6.37],ML=[209.304,196.704,170.592,188.28,197.352,156.768,158.592,243.192,212.112,214.056];
 const hu=i=>'audio/head-'+nn(i)+'.mp3',fu=i=>'audio/part-'+nn(i)+'.mp3',B={};
+// Ad breaks, same as the podcast article page: at the cue, the show's lead-in line N plays joined to the front of the ad,
+// then the part picks up exactly where it stopped. Ads: OpenAI "Tortilla Math" 1-5 in Parts 1-5, then 1-5 again in Parts 6-10.
+const CUE=[40.1921,49.4889,53.4767,46.6887,47.1975,51.1351,60.5797,35.2789,41.4321,52.0643];
+const AD=['mon','tue','wed','thu','fri'],adf=i=>'ads/openai-'+(i%5+1)+'-'+AD[i%5]+'-v1-m80.mp3',lif=i=>'ads/lead-ins/lead-in-'+nn(i)+'-v2.mp3';
+let adOn=false;const adDone=Array(10).fill(false);
 function pre(u){if(!B[u]){const o=B[u]={c:new AbortController(),parts:[],bytes:0};
  o.p=fetch(u,{signal:o.c.signal}).then(async r=>{if(!r.ok)throw new Error(r.status);const rd=r.body.getReader();
   for(;;){const {done,value}=await rd.read();if(done)break;o.parts.push(value);o.bytes+=value.length}
@@ -212,10 +220,17 @@ let Q=[],busy=null;
 function pump(){if(busy||!Q.length)return;const u=Q.shift();if(got(u)){pump();return}busy=u;pre(u).finally(()=>{busy=null;pump()})}
 const got=u=>B[u]&&B[u].v;
 let onHead=false,srcPart=-1;
-function setSrc(i){partEnd=0;const f=got(fu(i));if(f){au.src=f;onHead=false}else{au.src=got(hu(i))||hu(i);onHead=true}srcPart=i}
+function endAd(){adOn=false;document.body.classList.remove('adplay');S.forEach(x=>x.classList.remove('adnow'));fill()}
+function startAd(){const i=cur;adDone[i]=true;const L=B[lif(i)],A=B[adf(i)];if(!(L&&L.v&&A&&A.v))return;   // not downloaded by the cue: skip it, keep the show going
+ adOn=true;onHead=false;partEnd=0;au.src=URL.createObjectURL(new Blob([...L.parts,...A.parts],{type:'audio/mpeg'}));au.currentTime=0;if(want)au.play().catch(()=>{});
+ document.body.classList.add('adplay');S[i].classList.add('adnow');fill()}
+let cueT=null;
+function checkCue(){if(adOn||adDone[cur]||srcPart!==cur||au.paused)return;const t=au.currentTime,c=CUE[cur];
+ if(t>=c-0.05&&t<c+1.5){clearTimeout(cueT);cueT=null;startAd()}else if(c-t>0&&c-t<0.6&&!cueT)cueT=setTimeout(()=>{cueT=null;checkCue()},Math.max(0,(c-t)*1000-30))}
+function setSrc(i){partEnd=0;if(adOn)endAd();clearTimeout(cueT);cueT=null;const f=got(fu(i));if(f){au.src=f;onHead=false}else{au.src=got(hu(i))||hu(i);onHead=true}srcPart=i}
 function prefetch(i){const nx=Math.min(9,i+1),pv=Math.max(0,i-1);
- Q=[fu(i),hu(nx),hu(pv),fu(nx)];for(let k=0;k<10;k++)Q.push(hu(k));
- if(busy&&busy!==fu(i)&&busy.includes('/part-'))drop(busy),busy=null;   // stop downloading a part the listener has left
+ Q=[fu(i),lif(i),adf(i),hu(nx),hu(pv),fu(nx),lif(nx),adf(nx)];for(let k=0;k<10;k++)Q.push(hu(k));
+ if(busy&&busy!==fu(i)&&busy!==fu(nx)&&busy.includes('/part-'))drop(busy),busy=null;   // stop downloading a part the listener has left
  pump()}
 function moveOn(at){const i=cur,f=got(fu(i)),pa=f?null:partial(fu(i));let src;
  if(f){src=f;partEnd=0}else if(pa&&pa.end>at+4){src=pa.url;partEnd=pa.end}else{drop(fu(i));if(busy===fu(i))busy=null;src=fu(i);partEnd=0}
@@ -237,8 +252,10 @@ $('ad').addEventListener('click',()=>{cur=0;setSrc(0);setMode('full');start()});
 Q=[hu(0),fu(0)];pump();   // the ad's first part is ready before anyone taps
 const io=new IntersectionObserver(es=>{for(const e of es)if(mode==='full'&&e.isIntersecting&&e.intersectionRatio>.6){const i=+e.target.dataset.i;if(i!==cur){au.pause();jump(i)}}},{root:feed,threshold:[.6]});
 S.forEach(s=>io.observe(s));
-au.addEventListener('timeupdate',()=>{if(onHead&&got(fu(cur))&&au.currentTime>=HP[cur]-0.3)swapToFull();if(partEnd&&au.currentTime>partEnd-3)moveOn(au.currentTime);const w=Math.min(100,100*au.currentTime/ML[cur])+'%';S[cur].querySelector('.bar i').style.width=w;$('card').querySelector('.cbar i').style.width=w;$('pbar').querySelector('.pline i').style.width=w});
-au.addEventListener('ended',()=>{if(onHead){swapToFull();return}if(cur<9){mode==='full'?go(cur+1):jump(cur+1)}else{want=false;ui()}});
+au.addEventListener('timeupdate',()=>{if(adOn){const d=au.duration||30,left=Math.max(0,Math.ceil(d-au.currentTime));const e=S[cur].querySelector('.adc b');if(e)e.textContent='0:'+String(left).padStart(2,'0');
+  const w=Math.min(100,100*au.currentTime/d)+'%';S[cur].querySelector('.bar i').style.width=w;$('card').querySelector('.cbar i').style.width=w;$('pbar').querySelector('.pline i').style.width=w;return}
+ if(onHead&&got(fu(cur))&&au.currentTime>=HP[cur]-0.3)swapToFull();if(partEnd&&au.currentTime>partEnd-3)moveOn(au.currentTime);checkCue();const w=Math.min(100,100*au.currentTime/ML[cur])+'%';S[cur].querySelector('.bar i').style.width=w;$('card').querySelector('.cbar i').style.width=w;$('pbar').querySelector('.pline i').style.width=w});
+au.addEventListener('ended',()=>{if(adOn){endAd();moveOn(CUE[cur]);return}if(onHead){swapToFull();return}if(cur<9){mode==='full'?go(cur+1):jump(cur+1)}else{want=false;ui()}});
 au.addEventListener('play',ui);au.addEventListener('pause',ui);
 addEventListener('resize',aim);
 addEventListener('keydown',e=>{if(mode!=='full')return;if(e.key==='ArrowDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1)}else if(e.key==='Escape')act.min()});
