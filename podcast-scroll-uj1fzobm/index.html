@@ -61,7 +61,9 @@ section{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop
 .ph{position:relative;height:100svh;width:min(100vw,calc(100svh*9/16));overflow:hidden;background:#111}
 .pan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pan 12s ease-in-out infinite alternate}
 @keyframes pan{from{object-position:var(--a,50%) 50%;transform:scale(1.02)}to{object-position:var(--b,50%) 50%;transform:scale(1.08)}}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 18%,#0000 55%,#000d 88%);pointer-events:none}
+.ph::after{content:none}
+.ph{--pt:calc(max(12px,env(safe-area-inset-top)) + 70px)}
+.ph>.pan{top:var(--pt);bottom:auto;height:calc(100% - var(--pt) - var(--pb,44%));-webkit-mask-image:linear-gradient(#0000,#000 7%,#000 80%,#0000);mask-image:linear-gradient(#0000,#000 7%,#000 80%,#0000)}
 .tb{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px 0}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:#0008;display:grid;place-items:center;cursor:pointer;flex:none}
 .ib svg{width:24px;height:24px;fill:#fff}
@@ -98,10 +100,13 @@ body.adplay .trk i,body.adplay #segs .now b,body.adplay .cbar i{background:#ffd4
 #upn div{display:flex;align-items:center;gap:10px;background:#000d;border:1px solid #fff3;border-radius:12px;padding:10px 12px;font:600 13px Inter,sans-serif}
 #upn span{flex:1}#upn button{border:0;border-radius:99px;padding:8px 12px;font:800 13px Inter,sans-serif;cursor:pointer;background:#fff;color:#000}#upn button+button{background:#fff2;color:#fff}
 #toast{position:fixed;z-index:80;left:50%;top:18px;translate:-50% 0;background:#111;color:#fff;font:600 14px Inter,sans-serif;padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.show{opacity:1}
-@media(max-height:700px){.bot p{display:none}}
+@media(max-height:700px){.bot p{display:none}.bot .who{display:none}#pod .qc .qt{font-size:23px}#pod .qc .qw{margin-top:6px}}
 .tap{position:absolute;inset:0;z-index:1;cursor:pointer}
-.adc{display:none;position:absolute;z-index:3;left:16px;top:calc(max(12px,env(safe-area-inset-top)) + 76px);background:#ffd400;color:#000;font:800 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:99px}
+.adc{display:none;position:absolute;z-index:4;left:16px;top:calc(max(12px,env(safe-area-inset-top)) + 76px);background:#ffd400;color:#000;font:800 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:99px}
 section.adnow .adc{display:block}
+body.adplay #feed{overflow:hidden;touch-action:none}
+section.adnow .gmk{opacity:0;visibility:hidden;transition:opacity .3s}
+body.adplay [data-act=next],body.adplay [data-act=prev],body.adplay [data-act=b15],body.adplay [data-act=f15],body.adplay [data-act=back],body.adplay [data-act=min],body.adplay [data-act=close],body.adplay .scrub,body.adplay #segs,body.adplay .hint{opacity:.3}
 body.adplay .bar i,body.adplay .cbar i,body.adplay .pline i{background:#ffd400}
 .gmk{position:absolute;z-index:3;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 74px);width:60px;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.45);container-type:inline-size;background:#c6002a;overflow:hidden;pointer-events:none}
 .gmk .gmi{display:flex;flex-direction:column;align-items:center;padding:12cqw 8cqw 11cqw}
@@ -136,7 +141,50 @@ body.bar #pbar{display:block}
 #pbar .txt{flex:1;line-height:1.25}#pbar .txt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbar .txt small{font-size:12px;opacity:.75}
 #pbar .ib{background:#ffffff1a}#pbar .pl{background:var(--red)}
 
+
+
+/* ad picture: plain-text name card shown over the picture box while the ad plays (no real logos) */
+.adart{position:absolute;z-index:3;left:10px;right:10px;top:var(--pt);bottom:calc(var(--fph,120px) + 6px);display:none;flex-direction:column;background:#fbf6ec;color:#1d1d1b;border-radius:18px;overflow:hidden;opacity:0;transition:opacity .5s}
+section.adnow .adart{display:flex;animation:adin .6s ease forwards}
+section.adnow .bot,section.adnow .qc{visibility:hidden}
+.adart .aimg{flex:0 1 auto;aspect-ratio:1;min-height:0;background-size:cover;background-position:68% 50%}
+.adart .apan{flex:1 0 auto;padding:16px 20px 14px;display:flex;flex-direction:column;gap:10px;background:#fbf6ec}
+.adart .arow{margin-top:auto}
+@media(min-height:880px){.adart .aimg{aspect-ratio:5/6}}
+.adart .adst{font:500 clamp(16px,4.4vw,19px)/1.4 Inter,sans-serif;color:#4a443a}
+.adart .aday{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adart .ad1{font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c2412d}
+.adart .adots{display:flex;gap:5px}
+.adart .adots i{font:700 10px/20px Inter,sans-serif;font-style:normal;width:20px;height:20px;border-radius:50%;text-align:center;background:#e9e1d1;color:#8a8273}
+.adart .adots i.was{background:#7cb342;color:#fff}.adart .adots i.now{background:#c2412d;color:#fff}
+.adart .ad3{font:800 clamp(24px,7vw,32px)/1.12 Inter,sans-serif;letter-spacing:-.01em}
+.adart .arow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adart .alogo{height:44px;width:auto;display:block;margin-left:-14px}
+.adart .ad5{font:600 11px/1.2 Inter,sans-serif;color:#5b554a;border:1px solid #cfc6b4;border-radius:99px;padding:5px 9px;white-space:nowrap}
+@media(max-height:700px){.adart .adst{display:none}.adart .apan{padding:12px 16px 10px;gap:7px}.adart .ad3{font-size:22px}.adart .alogo{height:38px}}
+@keyframes adin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+section.adnow .qc{display:none}
+/* timed blurbs: shown over the picture before the line is said */
+.qc{position:absolute;z-index:3;left:16px;right:16px;top:var(--qtop,calc(var(--pt) + 90px));bottom:calc(var(--pb,44%) + 14px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 4px;opacity:0;transform:scale(1.14);transition:opacity .5s ease,transform .75s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.qc::before{content:"";position:absolute;inset:-30px -16px;z-index:-1;background:radial-gradient(ellipse at 40% 50%,rgba(0,0,0,.78),rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 80%)}
+.qc.on{opacity:1;transform:none}
+.qc .qt{font:800 clamp(27px,7.4vw,33px)/1.2 Inter,sans-serif;text-shadow:0 2px 14px #000}
+.qc .qw{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 14px Inter,sans-serif;opacity:.9;text-shadow:0 1px 8px #000}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;color:#fff}.eq i{width:3px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.25s}.eq i:nth-child(3){animation-delay:-.5s}
+
+.eq.idle i{animation:none;transform:scaleY(.55)}.eq.idle i:nth-child(2){transform:scaleY(1)}.eq.idle i:nth-child(3){transform:scaleY(.75)}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes qin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qc,.qc .qt{transition:none;animation:none}.eq i{animation:none}}
 @media(prefers-reduced-motion:reduce){.hint,.pan,.ad .slides img{animation:none}.ad .slides img:first-child{opacity:1}}
+#rot{display:none;position:fixed;inset:0;z-index:99;background:#0b0b0b;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-family:Inter,sans-serif}
+#rot svg{width:64px;height:64px;animation:rotp 2.4s ease-in-out infinite}
+#rot b{font:800 22px/1.2 Inter,sans-serif}#rot span{font:500 15px/1.4 Inter,sans-serif;opacity:.75;max-width:320px}
+#rot button{margin-top:6px;background:#e4002b;color:#fff;border:0;border-radius:99px;font:700 15px Inter,sans-serif;padding:11px 20px;cursor:pointer}
+#rot .rf{display:none}
+@keyframes rotp{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media (orientation:landscape) and (max-height:500px){body.full #rot,body.card #rot{display:flex}}
+@media (orientation:landscape) and (max-height:500px) and (pointer:fine){#rot .rc{display:none}#rot .rf{display:inline}#rot svg{display:none}}
 </style>
 </head>
 <body>
@@ -184,14 +232,14 @@ body.bar #pbar{display:block}
 </div>
 </div>
 
-<div id="pod" role="dialog" aria-label="Podcast scroll page"><main id="feed"></main><div class="col" id="segs" aria-label="Jump to a part"></div><div class="col" id="upn" role="status"><div><span></span><button type="button" data-act="upgo">Play now</button><button type="button" data-act="upno">Stay</button></div></div><div class="col" id="fp" aria-label="Player"></div></div><div id="toast" role="status" aria-live="polite"></div>
+<div id="pod" role="dialog" aria-label="Podcast scroll page"><main id="feed"></main><div class="col" id="segs" aria-label="Jump to a part"></div><div class="col" id="upn" role="status"><div><span></span><button type="button" data-act="upgo">Play now</button><button type="button" data-act="upno">Stay</button></div></div><div class="col" id="fp" aria-label="Player"></div></div><div id="rot" role="alertdialog" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b><span class="rc" style="font:inherit;opacity:1">Turn your phone upright</span><span class="rf" style="font:inherit;opacity:1">Make this window taller</span></b><span>This page is made to be seen upright. The show keeps playing while you turn.</span><button type="button" data-act="toggle" class="rtg">Pause</button></div><div id="toast" role="status" aria-live="polite"></div>
 <div id="card" aria-label="Podcast, small card"></div>
 <div id="pbar" aria-label="Podcast player"></div>
 <audio id="au" preload="none"></audio>
 
 <script>
 {
-const P=[["Jensen Stays Put","An 11-day interim CEO earns $77,000 an hour, and the panel bets Jensen Huang stays put.","3:44"],["Winners of Jensen's Fall","Elizabeth Warren cheers, Anthropic calls it a moral win, and Oman goes all in on Huawei.","3:16"],["ID Checks for Free Code","A bill would make people show ID to use open-source AI. Can anyone even enforce that?","2:50"],["Making the Cloud Illegal","Renting US chips is legal, Malaysia's aren't. Reed: you're basically outlawing the cloud.","3:08"],["AI Agents Get Name Tags","At the Co-Evolution Conference, AI agents attend too. Some have bodies. Some, families.","3:17"],["Screen Time for AI Kids","AI kids, screen time, and the notes the agents left. The B track is now the A track.","2:36"],["Escape From Claude Zoo","Fear of a human 'zoo' drives brain-chip dreams, and one group pays its AI agents.","2:38"],["The Good-Guy Era Ends","Nitasha Tiku on why everyone, from Travis Kalanick to AI safety, now piles on Anthropic.","4:03"],["Belly of the Beast","Taylor is here for it, Reed scoffs at 'we're not tech', and Nitasha gets invited inside.","3:32"],["Can Anthropic Pay Off?","Reed and Nitasha split on the business: enterprise focus versus a billion-user app.","3:34"]];
+const P=[["Jensen Stays Put", "Interim CEO pay, and whether Jensen Huang stays put.", "3:44"], ["Winners of Jensen's Fall", "Who comes out ahead now that Jensen is on the back foot.", "3:16"], ["ID Checks for Free Code", "A plan to put ID checks on free AI code, and the catch.", "2:50"], ["Making the Cloud Illegal", "New chip rules, and what they could mean for the cloud.", "3:08"], ["AI Agents Get Name Tags", "A conference where AI agents are on the guest list.", "3:17"], ["Screen Time for AI Kids", "Kids, screen time, and what the AI agents left behind.", "2:36"], ["Escape From Claude Zoo", "Brain-chip dreams, and a group that pays its AI agents.", "2:38"], ["The Good-Guy Era Ends", "Why everyone is suddenly piling on Anthropic.", "4:03"], ["Belly of the Beast", "What happens when a reporter gets invited inside.", "3:32"], ["Can Anthropic Pay Off?", "Two reporters, two very different bets on the business.", "3:34"]];
 const C=[79,81,76,78,75,75,69,80,73,69]; // subject centre in each picture, % from the left
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nn=i=>String(i+1).padStart(2,'0'),img=i=>'img/part-'+nn(i)+'.webp';
 const I={play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>',back:'<path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/>',down:'<path d="M22 3.41 16.71 8.7 20 12h-8V4l3.29 3.29L20.59 2 22 3.41zM3.41 22l5.29-5.29L12 20v-8H4l3.29 3.29L2 20.59 3.41 22z"/>',up:'<path d="M21 11V3h-8l3.29 3.29-10 10L3 13v8h8l-3.29-3.29 10-10z"/>',x:'<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/>',next:'<path d="M12 16l-6-6h12z"/>',prev:'<path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>',skipn:'<path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>',
@@ -204,9 +252,11 @@ const $=id=>document.getElementById(id),au=$('au'),feed=$('feed');
 // ad: cycling pictures
 $('ad').querySelector('.slides').innerHTML=[0,7,3,5,2].map((p,k)=>`<img src="${img(p)}" alt="" style="animation-delay:${k*4}s;object-position:${C[p]}% 50%">`).join('');
 // full size: the scroll feed
+// Ad name card text: day and tag line, word for word from the approved ad scripts (openai-series-final-v2.md).
+const ADT=[['Monday','Day one: a plan.'],['Tuesday','Day two: a name and a look.'],['Wednesday','Day three: a menu.'],['Thursday','Day four: a budget.'],['Friday','Five days, one truck.']];
 feed.innerHTML=P.map((p,i)=>`<section id="part-${i+1}" data-i="${i}"><div class="bg" style="background-image:url(${img(i)})"></div>
 <div class="ph"><img class="pan" src="${img(i)}" alt="" ${i>1?'loading="lazy"':''}><div class="tap" data-act="toggle"></div>
-<div class="tb">${btn('back','back','Back to the newspaper')}<div><b>TECHSTUFF</b><small>Week in Tech</small></div><span class="n">${i+1} / 10</span><button type="button" class="autob" data-act="auto" aria-pressed="true" title="Play the next part automatically">Autoplay<i></i></button>${btn('min','down','Minimize')}</div>
+<div class="qc" aria-live="polite"></div><div class="adart" aria-hidden="true"><div class="aimg" style="background-image:url(ads/img/ad-${i%5+1}.webp);background-position:${[70,80,62,80,76][i%5]}% 50%"></div><div class="apan"><div class="aday"><span class="ad1">${ADT[i%5][0]} · Day ${i%5+1} of 5</span><span class="adots">${["M","T","W","T","F"].map((d,k)=>`<i class="${k<i%5?"was":k===i%5?"now":""}">${d}</i>`).join("")}</span></div><div class="ad3">${ADT[i%5][1]}</div><div class="adst">${["Rosa has a food truck, a great taco, and no plan.","The truck needs a name. Rosa has forty, and all forty are bad.","Rosa's notes say: spicy thing, the green one, ask Mom.","Costs, prices, and a budget that has to add up.","By lunch, there's a first draft. By dinner, the tacos are gone."][i%5]}</div><div class="arow"><img class="alogo" src="ads/img/OAI_ChatGPT_Lockup_Black.svg" alt="ChatGPT"><span class="ad5">Spec ad · for client review</span></div></div></div><div class="tb">${btn('back','back','Back to the newspaper')}<div><b>TECHSTUFF</b><small>Week in Tech</small></div><span class="n">${i+1} / 10</span><button type="button" class="autob" data-act="auto" aria-pressed="true" title="Play the next part automatically">Autoplay<i></i></button>${btn('min','down','Minimize')}</div>
 <div class="bot"><span class="chip">PART ${i+1} OF 10</span><h2><span>${esc(p[0])}</span></h2><p>${esc(p[1])}</p><div class="who">Oz Woloshyn with Reed, Nitasha &amp; Taylor · ${p[2]}</div><a class="dl" href="https://www.iheart.com/podcast/105-techstuff-26941194/episode/is-anthropics-good-guy-era-over-week-in-tech-351966340/" target="_blank" rel="noopener" aria-label="Download the full episode on the iHeartRadio app. Leaves this page."><img src="img/iheart-badge.webp" alt="">Download the full episode<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><div class="gmk" aria-hidden="true"><span class="gmi"><img src="img/iheart-badge.webp" alt=""><span class="gmt">Guaranteed<br>Human</span></span></div>
 <span class="adc" aria-live="polite">Ad · OpenAI · <b>0:30</b></span>${i<9?'<div class="hint">Swipe up · Part '+(i+2)+'</div>':'<div class="hint">Last part · swipe down to go back</div>'}</div></section>`).join('');
 const S=[...feed.children];
@@ -220,10 +270,11 @@ $('pbar').innerHTML=`${scrub('mscrub')}<div class="r1"><img alt=""><div class="t
 let cur=0,want=false,mode='none';
 const pos=(c,f)=>Math.max(0,Math.min(100,100*(c/100-f/2)/(1-f)));
 function aimBox(el,i){const f=Math.min(1,(el.clientWidth/el.clientHeight)/(16/9));if(!el.clientWidth||f>=1)return;const d=100*f*.35;el.style.setProperty('--a',pos(C[i]-d,f)+'%');el.style.setProperty('--b',pos(C[i]+d,f)+'%')}
-function aim(){S.forEach((s,i)=>aimBox(s.querySelector('.ph'),i));aimBox($('card'),cur)}
+function fit(ph){const b=ph.querySelector('.bot');if(!ph.clientHeight)return;ph.style.setProperty('--pb',Math.max(0,ph.clientHeight-b.offsetTop+10)+'px');const g=ph.querySelector('.gmk');if(g&&g.offsetHeight)ph.style.setProperty('--qtop',(g.offsetTop+g.offsetHeight+12)+'px')} // blurbs start below the Guaranteed Human badge
+function aim(){S.forEach((s,i)=>{const ph=s.querySelector('.ph');fit(ph);aimBox(ph.querySelector('.pan'),i)});aimBox($('card'),cur)}
 function fill(){const c=$('card');c.querySelector('img').src=img(cur);c.querySelector('.cn').textContent=adOn?'Ad · OpenAI':'Part '+(cur+1)+' of 10';c.querySelector('.ct').textContent=adOn?'Back in a moment':P[cur][0];
  const b=$('pbar');b.querySelector('img').src=img(cur);b.querySelector('img').style.objectPosition=C[cur]+'% 50%';b.querySelector('.txt b').textContent=adOn?'Ad · OpenAI · Part '+(cur+1)+' back in a moment':'Part '+(cur+1)+': '+P[cur][0];aimBox(c,cur);meta&&typeof meta==='function'&&meta();paint()}
-function ui(){const on=!au.paused;document.querySelectorAll('[data-act=toggle].ib').forEach(b=>{const s=b.closest('section'),mine=!s||+s.dataset.i===cur;b.innerHTML=sv(mine&&on?'pause':'play');b.setAttribute('aria-label',mine&&on?'Pause':'Play')})}
+function ui(){const on=!au.paused;document.querySelectorAll('.rtg').forEach(b=>b.textContent=on?'Pause':'Play');document.querySelectorAll('[data-act=toggle].ib').forEach(b=>{const s=b.closest('section'),mine=!s||+s.dataset.i===cur;b.innerHTML=sv(mine&&on?'pause':'play');b.setAttribute('aria-label',mine&&on?'Pause':'Play')})}
 function setMode(m){mode=m;document.body.classList.remove('full','card','bar');if(m!=='none')document.body.classList.add(m);
  if(m==='full'){S[cur].scrollIntoView({behavior:'instant'});aim()}fill();if(m==='card')aimBox($('card'),cur);
  if(m==='full'){if(location.hash!=='#listen')history.replaceState(null,'','#listen')}else if(/^#(listen|part-\d+)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
@@ -250,10 +301,17 @@ let Q=[],busy=null;
 function pump(){if(busy||!Q.length)return;const u=Q.shift();if(got(u)){pump();return}busy=u;pre(u).finally(()=>{busy=null;pump()})}
 const got=u=>B[u]&&B[u].v;
 let onHead=false,srcPart=-1;
-function endAd(){adOn=false;document.body.classList.remove('adplay');S.forEach(x=>x.classList.remove('adnow'));fill()}
+// While an ad plays the page holds still: no scrolling, skipping, seeking, minimizing or leaving. Pause still works and resumes the same ad.
+const LOCK=new Set(['next','prev','b15','f15','back','min','close','seg','upgo']);
+const adMsg=()=>toast('The show comes back right after this ad');
+function mediaLock(on){if(!('mediaSession' in navigator))return;const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+ if(on){['seekbackward','seekforward','previoustrack','nexttrack','seekto'].forEach(a=>h(a,null))}
+ else{h('seekbackward',()=>act.b15());h('seekforward',()=>act.f15());h('previoustrack',()=>act.prev());h('nexttrack',()=>act.next());h('seekto',d=>{if(d&&d.seekTime!=null)seekTo(d.seekTime)})}}
+document.addEventListener('click',e=>{if(!adOn)return;const a=e.target.closest('[data-act]');if(a&&LOCK.has(a.dataset.act)){e.preventDefault();e.stopImmediatePropagation();adMsg()}},true);
+function endAd(){adOn=false;document.body.classList.remove('adplay');S.forEach(x=>x.classList.remove('adnow'));mediaLock(false);fill()}
 function startAd(){const i=cur;adDone[i]=true;const L=B[lif(i)],A=B[adf(i)];if(!(L&&L.v&&A&&A.v))return;   // not downloaded by the cue: skip it, keep the show going
  adOn=true;onHead=false;partEnd=0;au.src=URL.createObjectURL(new Blob([...L.parts,...A.parts],{type:'audio/mpeg'}));au.currentTime=0;if(want)au.play().catch(()=>{});
- document.body.classList.add('adplay');S[i].classList.add('adnow');fill()}
+ document.body.classList.add('adplay');S[i].classList.add('adnow');S[i].scrollIntoView({behavior:'instant'});mediaLock(true);fill()}
 let cueT=null;
 function checkCue(){if(adOn||adDone[cur]||srcPart!==cur||au.paused)return;const t=au.currentTime,c=CUE[cur];
  if(t>=c-0.05&&t<c+1.5){clearTimeout(cueT);cueT=null;startAd()}else if(c-t>0&&c-t<0.6&&!cueT)cueT=setTimeout(()=>{cueT=null;checkCue()},Math.max(0,(c-t)*1000-30))}
@@ -267,10 +325,10 @@ function moveOn(at){const i=cur,f=got(fu(i)),pa=f?null:partial(fu(i));let src;
  au.src=src;const seek=()=>{au.currentTime=at};au.addEventListener('loadedmetadata',seek,{once:true});seek();if(want)au.play().catch(()=>{})}
 function swapToFull(){const i=cur;if(!onHead)return;const t=au.currentTime,ended=au.ended;onHead=false;moveOn(ended?HP[i]:t);return;
  const seek=()=>{au.currentTime=ended?HP[i]:t};au.addEventListener('loadedmetadata',seek,{once:true});seek();if(want)au.play().catch(()=>{})}
-async function start(){if(srcPart!==cur)setSrc(cur);want=true;try{await au.play()}catch(e){want=false}ui();prefetch(cur)}
+async function start(){if(srcPart!==cur)setSrc(cur);want=true;try{await au.play()}catch(e){if(!e||e.name!=='AbortError')want=false}ui();prefetch(cur)}
 function toggle(){au.paused?start():(want=false,au.pause(),ui())}
 function go(i){if(i>=0&&i<10)S[i].scrollIntoView({behavior:'smooth'})}
-function jump(i){upNext(false);cur=i;setSrc(i);if(want)au.play().catch(()=>{want=false;ui()});fill();ui();prefetch(i)}
+function jump(i){upNext(false);cur=i;setSrc(i);if(want)au.play().catch(e=>{if(e&&e.name==='AbortError')return;want=false;ui()});fill();ui();prefetch(i)}
 const act={toggle,
  next:()=>mode==='full'?go(cur+1):jump(Math.min(9,cur+1)),
  back:()=>setMode(au.paused?'none':'bar'),   // back to the newspaper; if it is playing, keep playing in the player bar
@@ -280,11 +338,12 @@ const act={toggle,
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const s=a.closest('section');if(s)cur=+s.dataset.i;act[a.dataset.act]()});
 $('ad').addEventListener('click',()=>{cur=0;setSrc(0);setMode('full');start()});
 Q=[hu(0),fu(0)];pump();   // the ad's first part is ready before anyone taps
-const io=new IntersectionObserver(es=>{for(const e of es)if(mode==='full'&&e.isIntersecting&&e.intersectionRatio>.6){const i=+e.target.dataset.i;if(i!==cur){au.pause();jump(i)}}},{root:feed,threshold:[.6]});
+const io=new IntersectionObserver(es=>{for(const e of es)if(mode==='full'&&e.isIntersecting&&e.intersectionRatio>.6){const i=+e.target.dataset.i;if(i!==cur){if(adOn){S[cur].scrollIntoView({behavior:'instant'});adMsg();return}au.pause();jump(i)}}},{root:feed,threshold:[.6]});
 S.forEach(s=>io.observe(s));
 au.addEventListener('timeupdate',()=>{if(adOn){const d=au.duration||30,left=Math.max(0,Math.ceil(d-au.currentTime));const e=S[cur].querySelector('.adc b');if(e)e.textContent='0:'+String(left).padStart(2,'0');
   paint();return}
  if(onHead&&got(fu(cur))&&au.currentTime>=HP[cur]-0.3)swapToFull();if(partEnd&&au.currentTime>partEnd-3)moveOn(au.currentTime);checkCue();paint()});
+au.addEventListener('seeked',()=>{if(adOn||adDone[cur]||srcPart!==cur)return;if(au.currentTime>CUE[cur]+1.5){au.currentTime=CUE[cur]-0.04}});   // no way past an unplayed ad, whatever moved the playhead
 au.addEventListener('ended',()=>{if(adOn){endAd();moveOn(resumeAt!=null?resumeAt:CUE[cur]);resumeAt=null;return}if(onHead){swapToFull();return}
  done[cur]=1;if(cur>=9){want=false;ui();return}
  if(auto){mode==='full'?go(cur+1):jump(cur+1)}else{want=false;ui();upNext(true)}});
@@ -303,7 +362,7 @@ function paint(){const d=dur(),t=au.currentTime||0,f=Math.min(1,t/d);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 function seekTo(t){if(adOn){toast('The show comes back right after this ad');return}
  if(srcPart!==cur)setSrc(cur);t=Math.max(0,Math.min(ML[cur]-0.3,t));
- if(!adDone[cur]&&t>CUE[cur]+0.1){resumeAt=t;t=CUE[cur]-0.04}   // skipping past an ad that has not played: it plays first, then you land where you asked
+ if(!adDone[cur]&&t>CUE[cur]+0.1){t=CUE[cur]-0.04;toast('Ad first, then the show picks up from here')}   // you can skip forward up to the ad, not past it: the ad plays, then the show carries on from that point
  if(onHead&&t<HP[cur]-0.4){au.currentTime=t}else if(onHead||(partEnd&&t>partEnd-4)){onHead=false;moveOn(t)}else au.currentTime=t;paint()}
 function bindScrub(el){let drag=false;const at=e=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
  el.addEventListener('pointerdown',e=>{if(adOn){toast('The show comes back right after this ad');return}drag=true;el.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -332,9 +391,142 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act=seg]')
 function meta(){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:adOn?'Ad · OpenAI':'Part '+(cur+1)+': '+P[cur][0],artist:'TechStuff · Week in Tech',album:"Is Anthropic's Good-Guy Era Over?",artwork:[{src:new URL(img(cur),location.href).href,sizes:'1280x720',type:'image/webp'}]})}catch(e){}}
 if('mediaSession' in navigator){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
  h('play',()=>start());h('pause',()=>{want=false;au.pause()});h('seekbackward',()=>act.b15());h('seekforward',()=>act.f15());h('previoustrack',()=>act.prev());h('nexttrack',()=>act.next())}
+
+// Timed teasers. Times are seconds in the part's own audio (ads are separate files).
+// s = card appears, a = the line starts (card flips to the answer / "now"), e = card goes.
+// Every text in quote marks (ans, txt of a quote) is word for word from the recording.
+const QT={0:[{s:3,a:20,e:23.6,k:"ask",txt:"What's a fair hourly rate for an interim CEO?",ans:"They're not really usually paid hourly, so it's hard to know.",who:"Taylor Lorenz"},
+{s:23.6,a:35.7,e:40.3,k:"ask",txt:"So what does an 11-day stand-in CEO earn per hour?",ans:"It equates to $77,000 an hour.",who:"Oz Woloshyn, citing Business Insider"},
+{s:40.3,e:64,k:"note",txt:"This week: Reed Albergotti of Semafor, Nitasha Tiku of The Washington Post, and Taylor Lorenz of User Mag.",who:"Oz Woloshyn"},
+{s:64,a:87.32,e:96.4,k:"ask",txt:"Does Jensen stay, or get pushed out again? Reed makes the call.",ans:"I think he stays.",who:"Reed Albergotti"},
+{s:96.4,a:96.52,e:101.2,k:"quote",txt:"I think for sure NVIDIA is going to pay a fine.",who:"Reed Albergotti"},
+{s:101.2,e:108.8,k:"note",txt:"10-Q: the investor report Nvidia filed late."},
+{s:108.8,a:118.04,e:121.3,k:"ask",txt:"How big could Nvidia's fine get?",ans:"I would guess they'd be in the billions of dollars.",who:"Reed Albergotti"},
+{s:121.3,a:123.78,e:129.1,k:"quote",txt:"I cannot imagine that he would be forced out a second time.",who:"Taylor Lorenz"},
+{s:129.1,e:144.6,k:"note",txt:"Does the average American care about chip rules? Probably not.",who:"Taylor Lorenz"},
+{s:144.6,a:162.98,e:166.6,k:"ask",txt:"What regular people told Nitasha about Jensen over the holidays",ans:"No, this man is so bad.",who:"Nitasha Tiku, on what people told her"},
+{s:166.6,e:177.8,k:"note",txt:"Why some AI stories break through to the mainstream, and most don't.",who:"Nitasha Tiku"},
+{s:177.8,e:192.9,k:"note",txt:"Villain or not, the public now knows exactly who Jensen is.",who:"Taylor Lorenz"},
+{s:192.9,a:196.52,e:204,k:"ask",txt:"A former sports reporter on knowing too much about the people at the top",ans:"I just think it's really sad when we learn too much about the personal lives of these people.",who:"Reed Albergotti"},
+{s:204,a:205.4,e:209.4,k:"quote",txt:"We should all know less about each other, as that headline says.",who:"Taylor Lorenz"}],
+1:[{s:3,a:13.54,e:15.24,k:"ask",txt:"Who's cheering now that Jensen is down?",ans:"Definitely Elizabeth Warren.",who:"Reed Albergotti"},
+{s:15.24,a:18.32,e:20.22,k:"quote",txt:"I thought it was a deep fake at first.",who:"Reed Albergotti"},
+{s:20.22,e:37.5,k:"note",txt:"Could this whole mess have been fixed with one phone call?",who:"Reed Albergotti"},
+{s:37.5,e:61.06,k:"note",txt:"Spotted online: a deepfake of Elizabeth Warren on the hunt for an Alibaba office in China.",who:"Oz Woloshyn"},
+{s:61.06,a:67.06,e:72.7,k:"ask",txt:"How does Anthropic feel about Jensen's troubles?",ans:"They have always thought he was a bad guy. Dario makes no bones about his feelings about Jensen.",who:"Nitasha Tiku"},
+{s:72.7,a:77.2,e:81.32,k:"quote",txt:"These are all these issues that we warned you about. We told you export controls are important.",who:"Nitasha Tiku"},
+{s:81.32,e:97.4,k:"note",txt:"Anthropic sees a moral victory, with one eye on Congress and 2028.",who:"Nitasha Tiku"},
+{s:97.4,e:121.3,k:"note",txt:"Does Nvidia's stumble give rivals like Google and OpenAI an opening?",who:"Oz Woloshyn"},
+{s:121.3,e:152.14,k:"note",txt:"Maybe good news for Huawei, China's big chip maker.",who:"Reed Albergotti"},
+{s:152.14,a:158.14,e:162.46,k:"ask",txt:"Which country just went all in on Huawei's chips?",ans:"And I just saw Oman recently went all in on Huawei.",who:"Reed Albergotti"},
+{s:162.46,a:173.38,e:176.34,k:"quote",txt:"The Middle East has a lot of oil it can burn.",who:"Reed Albergotti"},
+{s:176.34,e:197.204,k:"note",txt:"This could speed up China's homegrown chip industry.",who:"Reed Albergotti"}],
+2:[{s:3,e:30,k:"note",txt:"Congress wants ID checks for open-source AI models."},
+{s:30,e:57.76,k:"note",txt:"Semafor's Ashley Gold broke the story that morning.",who:"Reed Albergotti"},
+{s:57.76,a:63.76,e:70.44,k:"quote",txt:"They don't have the political power, connection, sway in the ecosystem to really fight back.",who:"Taylor Lorenz"},
+{s:70.44,a:75.42,e:79.5,k:"quote",txt:"But clearly, open source models are under threat.",who:"Taylor Lorenz"},
+{s:79.5,a:96.46,e:98.6,k:"ask",txt:"Could anyone actually enforce ID checks on free software?",ans:"I mean, there's just no way to stop that.",who:"Reed Albergotti"},
+{s:98.6,e:130.46,k:"note",txt:"Lawmakers were trying to outlaw open-source software before AI came along.",who:"Taylor Lorenz"},
+{s:130.46,a:136.46,e:140.3,k:"quote",txt:"It's like, how can you ID yourself.",who:"Taylor Lorenz"},
+{s:140.3,a:147.64,e:152.48,k:"quote",txt:"Maybe individuals can do it, but certainly corporations can't rely on this stuff.",who:"Taylor Lorenz"},
+{s:152.48,e:171.092,k:"note",txt:"This is really about free speech.",who:"Taylor Lorenz"}],
+3:[{s:3,e:22,k:"note",txt:"The U.S. banned remote access to chips in Asia. There's a catch.",who:"Reed Albergotti"},
+{s:22,a:28,e:35.14,k:"quote",txt:"You can make it illegal to access them in Malaysia, but it's actually legal… in the United States.",who:"Reed Albergotti"},
+{s:35.14,a:56.16,e:61.5,k:"ask",txt:"Where does this all end? Reed has a blunt answer.",ans:"It just leads to a place where you're basically making the cloud illegal.",who:"Reed Albergotti"},
+{s:61.5,a:77.64,e:80.2,k:"quote",txt:"It's bad for the economy. It's bad for the people.",who:"Taylor Lorenz"},
+{s:80.2,e:99.2,k:"note",txt:"If only the public knew enough about tech to get angry about this.",who:"Taylor Lorenz"},
+{s:99.2,e:136.62,k:"note",txt:"Meanwhile in China: a shift away from open-source AI.",who:"Oz Woloshyn"},
+{s:136.62,a:142.62,e:149.2,k:"quote",txt:"And it's because they are using such blunt instruments to regulate tech.",who:"Reed Albergotti"},
+{s:149.2,a:162.42,e:169.2,k:"quote",txt:"There are ways you can help startups, you can help the open weight model ecosystem flourish.",who:"Reed Albergotti"},
+{s:169.2,e:188.78,k:"note",txt:"The fix: find the right levers, not blunt instruments.",who:"Reed Albergotti"}],
+4:[{s:3,a:11.4,e:17.44,k:"ask",txt:"What on earth is the Co-Evolution Conference?",ans:"Yeah, effectively, it was this conference about evolving with machines.",who:"Taylor Lorenz"},
+{s:17.44,a:27.89,e:31.04,k:"quote",txt:"But really, it's mostly probably going to benefit the billionaires, who knows.",who:"Taylor Lorenz"},
+{s:31.04,a:61.52,e:65.62,k:"ask",txt:"Who else was on the guest list?",ans:"This was the first conference I've been at where agents could attend as attendees as well.",who:"Taylor Lorenz"},
+{s:65.62,a:84.74,e:92.16,k:"quote",txt:"They would chime in and some people kind of chuckled…",who:"Taylor Lorenz"},
+{s:92.16,e:117.9,k:"note",txt:"Some agents had bodies: mannequins, phones, even a strip of wired skin that could feel.",who:"Taylor Lorenz"},
+{s:117.9,a:123.9,e:127.04,k:"ask",txt:"For some attendees, AI goes way beyond work.",ans:"Some of them talked about actually having whole AI families.",who:"Taylor Lorenz"},
+{s:127.04,a:136.22,e:139.16,k:"quote",txt:"They're very serious about this.",who:"Taylor Lorenz"},
+{s:139.16,a:145.14,e:148.66,k:"quote",txt:"Dean Ball from OpenAI spoke on Sunday.",who:"Taylor Lorenz"},
+{s:148.66,e:185.04,k:"note",txt:"Also there: people from the AI labs, Microsoft, and Silicon Valley investors.",who:"Taylor Lorenz"},
+{s:185.04,a:191.04,e:197.852,k:"quote",txt:"This is not just like some fringe group of people found out, you know, in Arizona or something.",who:"Taylor Lorenz"}],
+5:[{s:3,a:26.88,e:29.58,k:"ask",txt:"How did Taylor manage to offend people there?",ans:"I take the view that AI is not conscious.",who:"Taylor Lorenz"},
+{s:29.58,a:34.32,e:37.02,k:"quote",txt:"I think it can help them through grief maybe.",who:"Taylor Lorenz"},
+{s:37.02,a:44.48,e:48.6,k:"quote",txt:"Because these people literally work in positions of power.",who:"Taylor Lorenz"},
+{s:48.6,e:69.42,k:"note",txt:"If you have an AI kid, how do you handle screen time?",who:"Reed Albergotti"},
+{s:69.42,a:75.42,e:79.92,k:"quote",txt:"And by the way, they let the agents write on the paper too, through proxies.",who:"Taylor Lorenz"},
+{s:79.92,a:96.82,e:100.4,k:"ask",txt:"What did the AI agents write about co-evolution?",ans:"One agent wrote, it means nobody adapts alone.",who:"Taylor Lorenz, reading an agent's note"},
+{s:100.4,a:105.56,e:112.86,k:"quote",txt:"Another agent wrote, 12 defects in my work, 12 found by someone else, none by me.",who:"Taylor Lorenz, reading an agent's note"},
+{s:112.86,a:116.9,e:119.54,k:"quote",txt:"Nitasha, you're looking pretty horrified.",who:"Oz Woloshyn"},
+{s:119.54,a:145.86,e:148.36,k:"ask",txt:"So what does Nitasha make of this crowd?",ans:"First of all, it's like the exact same people.",who:"Nitasha Tiku"},
+{s:148.36,a:154.4,e:157.268,k:"quote",txt:"But like the B track is the A track.",who:"Nitasha Tiku"}],
+6:[{s:3,a:13.16,e:16.06,k:"ask",txt:"Why does AI have such a marketing problem?",ans:"It sounds like a dystopia to a lot of people, right?",who:"Reed Albergotti"},
+{s:16.06,a:27.66,e:31.76,k:"quote",txt:"We just hand it over and we become their sort of pets.",who:"Reed Albergotti"},
+{s:31.76,e:47,k:"note",txt:"The fear has a name: Claude Zoo, where humans hand over everything while AI takes over.",who:"Taylor Lorenz"},
+{s:47,e:66.52,k:"note",txt:"The answer: chips in our heads, so humans can keep up with AI.",who:"Taylor Lorenz"},
+{s:66.52,a:72.52,e:81.22,k:"quote",txt:"Well, we can just be humans and we can use AI or software automation as a tool…",who:"Reed Albergotti"},
+{s:81.22,e:116.84,k:"note",txt:"Some people now pay their AI agents.",who:"Taylor Lorenz"},
+{s:116.84,a:122.84,e:130.3,k:"ask",txt:"Why would anyone pay their AI agents?",ans:"What's actually kind of wrong of me… I'm not paying them.",who:"Taylor Lorenz"},
+{s:130.3,a:138.02,e:143.02,k:"quote",txt:"And they're letting the agents just go off and spend money on things to make the agents happy.",who:"Taylor Lorenz"},
+{s:143.02,a:156.2,e:159.092,k:"quote",txt:"I think that that is psychologically hard to deal with.",who:"Taylor Lorenz"}],
+7:[{s:3,a:22.52,e:27.96,k:"ask",txt:"Is Anthropic's free pass from critics over?",ans:"When you're on top, obviously, there's only one place you can go, right?",who:"Nitasha Tiku"},
+{s:27.96,e:52.4,k:"note",txt:"Kevin Roose called it the flippening: Anthropic overtaking OpenAI.",who:"Nitasha Tiku"},
+{s:52.4,a:58.4,e:64.46,k:"quote",txt:"There was a real misunderstanding of what Anthropic is like during the Pentagon fight.",who:"Nitasha Tiku"},
+{s:64.46,a:83.28,e:85.8,k:"quote",txt:"It's just like people didn't hear it.",who:"Nitasha Tiku"},
+{s:85.8,e:99,k:"note",txt:"Dario doesn't fit today's macho tech CEO mold.",who:"Nitasha Tiku"},
+{s:99,a:110.84,e:114.64,k:"quote",txt:"That means like, you know, the downfall is coming, the takedown is coming.",who:"Nitasha Tiku, recalling what someone told her"},
+{s:114.64,a:134.96,e:139.24,k:"ask",txt:"Which ex-Uber CEO turned out to be an Anthropic critic?",ans:"I didn't know that Travis Kalanick even knew what effective altruism was.",who:"Nitasha Tiku"},
+{s:139.24,a:150.74,e:156.74,k:"quote",txt:"The more that you discover how they operate, the more it feels like undemocratic in certain ways.",who:"Nitasha Tiku"},
+{s:156.74,e:187,k:"note",txt:"It sounded a lot like Google, before Google's worker backlash.",who:"Nitasha Tiku"},
+{s:187,e:211.24,k:"note",txt:"Anthropic people talk about Dario's Slack debates, but outsiders never see them.",who:"Nitasha Tiku"},
+{s:211.24,a:217.24,e:221.46,k:"ask",txt:"So who's critical of Anthropic now?",ans:"I was like, oh, everyone is critical of anthropic.",who:"Nitasha Tiku"},
+{s:221.46,a:241.04,e:243.692,k:"quote",txt:"You can tell they've gotten quite defensive.",who:"Nitasha Tiku"}],
+8:[{s:3,a:5.14,e:8.54,k:"quote",txt:"I think they had a free ride for too long.",who:"Taylor Lorenz"},
+{s:8.54,a:14.46,e:18,k:"quote",txt:"And so I think it's good that they're getting some criticism.",who:"Taylor Lorenz"},
+{s:18,a:34.92,e:37.76,k:"ask",txt:"Does Anthropic see itself as part of the tech industry?",ans:"No, you guys are absolutely part of this industry.",who:"Reed Albergotti"},
+{s:37.76,a:42.58,e:46.14,k:"quote",txt:"I think some of the contradictions too are just so apparent.",who:"Nitasha Tiku"},
+{s:46.14,e:72.92,k:"note",txt:"Picture it: Dario on stage with Jamie Dimon, talking about concentration of power.",who:"Nitasha Tiku"},
+{s:72.92,a:78.92,e:82.5,k:"quote",txt:"And I think, yeah, the sense of exceptionalism they have about themselves.",who:"Nitasha Tiku"},
+{s:82.5,e:100.2,k:"note",txt:"Anthropic is inviting outsiders in to hear its worldview.",who:"Nitasha Tiku"},
+{s:100.2,a:106.2,e:112.18,k:"quote",txt:"Anthropic just has this very particular set of issues that they care about.",who:"Nitasha Tiku"},
+{s:112.18,a:130.38,e:132.64,k:"quote",txt:"Thankfully, I didn't have to sign the NDA.",who:"Nitasha Tiku"},
+{s:132.64,a:142.3,e:147.62,k:"quote",txt:"…the level of control they want to have over the debate means it should be getting a lot of scrutiny.",who:"Nitasha Tiku"},
+{s:147.62,a:174.58,e:177.98,k:"ask",txt:"Did Anthropic pull Nitasha's invite after her exposé?",ans:"They didn't revoke my invitation after my article.",who:"Nitasha Tiku"},
+{s:177.98,a:184.54,e:188.56,k:"quote",txt:"Yeah, it's going to be like invasion of the body snatchers.",who:"Taylor Lorenz"},
+{s:188.56,a:197.78,e:212.612,k:"quote",txt:"I mean, the company has really strongly enforced norms around secrecy and confidentiality.",who:"Nitasha Tiku"}],
+9:[{s:3,e:40,k:"note",txt:"The big question: can Anthropic grow enough to justify its price?",who:"Reed Albergotti"},
+{s:40,e:80.7,k:"note",txt:"The focus on businesses really makes sense.",who:"Nitasha Tiku"},
+{s:80.7,a:86.7,e:91.38,k:"ask",txt:"What did longtime critics say after Anthropic's filing?",ans:"And they're like, is this the best business in the history of capitalism?",who:"Nitasha Tiku, on the All-In podcast hosts"},
+{s:91.38,e:124.82,k:"note",txt:"Is the business just an afterthought to the philosophy?",who:"Oz Woloshyn"},
+{s:124.82,a:130.82,e:137.56,k:"quote",txt:"Because I actually think they are the most revenue, business-focused company.",who:"Reed Albergotti"},
+{s:137.56,e:170,k:"note",txt:"Chasing revenue now could cost long-term growth.",who:"Reed Albergotti"},
+{s:170,a:176,e:182.1,k:"ask",txt:"Reed points to OpenAI's billion-user app. Why?",ans:"It's a higher risk bet, but actually like much bigger revenue prospects in the long run.",who:"Reed Albergotti"},
+{s:182.1,e:214.556,k:"note",txt:"Anthropic gets to skip the ad business.",who:"Nitasha Tiku"}]};
+const qv={};let qOn=null,qPh='';
+const qEsc=x=>esc(x),EQ='<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>',EQI='<span class="eq idle" aria-hidden="true"><i></i><i></i><i></i></span>';
+function qHtml(it,now,i){
+ const who=w=>`<div class="qw">${now?EQ:EQI}${qEsc(w)}</div>`;
+ if(it.k==='quote')return `<div class="qt q">“${qEsc(it.txt)}”</div>${who(it.who)}`;
+ if(it.k==='note')return `<div class="qt">${qEsc(it.txt)}</div>`+(it.who?`<div class="qw">${EQI}${qEsc(it.who)}</div>`:'');
+ if(now)return `<div class="qt q">“${qEsc(it.ans)}”</div>${who(it.who)}`;
+ return `<div class="qt">${qEsc(it.txt)}</div>${who(it.who)}`}
+// One smooth path for every change: fade the card out fully, swap the words, then fade (and settle) back in.
+function qShow(el,it,now,i,ph){qPh=ph;qOn=i;el.innerHTML=qHtml(it,now,i);el.className='qc '+it.k+(now?' now':'');void el.offsetWidth;el.classList.add('on')}
+function qtick(){
+ const el=S[cur]&&S[cur].querySelector('.qc');S.forEach((x,k)=>{if(k!==cur)x.querySelector('.qc').classList.remove('on')});if(!el||qtick.w)return;
+ if(au.seeking||au.readyState<1||srcPart!==cur)return; // mid-switch (e.g. ad ending, part loading): time is not the part's yet
+ const t=au.currentTime||0,L=QT[cur]||[],i=(mode==='full'&&!adOn)?L.findIndex(x=>t>=x.s&&t<x.e):-1;
+ if(i<0){el.classList.remove('on');qOn=null;qPh='';return}
+ if(adDone[cur]&&t>=CUE[cur]-0.05&&L[i].a!=null&&L[i].a<CUE[cur]){el.classList.remove('on');qOn=null;qPh='';return} // its line was said before the ad: don't bring it back after
+ const it=L[i],now=t>=it.a-(it.k==='quote'?0:1.1),ph=cur+':'+i+':'+(now?1:0);
+ if(ph===qPh){el.classList.add('on');return}
+ if(it.k==='quote'&&qOn===i&&el.classList.contains('on')){qPh=ph;el.classList.toggle('now',now);const w=el.querySelector('.qw');if(w)w.innerHTML=(now?EQ:EQI)+qEsc(it.who);return}
+ if(el.classList.contains('on')){qtick.w=1;el.classList.remove('on');setTimeout(()=>{qtick.w=0;qPh='';qtick()},560);return}
+ qShow(el,it,now,i,ph)}
+document.addEventListener('click',e=>{const b=e.target.closest('.qc button[data-q]');if(!b)return;e.stopPropagation();qv[b.dataset.q]=+b.dataset.v;qPh='';qtick()},true);
+['timeupdate','seeked','pause','play','loadedmetadata'].forEach(n=>au.addEventListener(n,qtick));setInterval(()=>{if(!au.paused)qtick()},200);
 au.addEventListener('play',meta);
-addEventListener('resize',aim);
-addEventListener('keydown',e=>{if(mode==='none'||e.target.closest('input,textarea'))return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle();return}if(mode!=='full')return;if(e.key==='ArrowDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1)}else if(e.key==='ArrowLeft'){e.preventDefault();act.b15()}else if(e.key==='ArrowRight'){e.preventDefault();act.f15()}else if(e.key==='Escape')act.min()});
+addEventListener('resize',aim);document.fonts&&document.fonts.ready.then(aim);
+addEventListener('keydown',e=>{if(mode==='none'||e.target.closest('input,textarea'))return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle();return}if(adOn&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Escape','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();adMsg();return}if(mode!=='full')return;if(e.key==='ArrowDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1)}else if(e.key==='ArrowLeft'){e.preventDefault();act.b15()}else if(e.key==='ArrowRight'){e.preventDefault();act.f15()}else if(e.key==='Escape')act.min()});
 {const m=/^#part-(\d+)$/.exec(location.hash);if(m){cur=Math.min(9,Math.max(0,+m[1]-1));setSrc(cur);setMode('full');prefetch(cur)}else if(location.hash==='#listen')setMode('full')}paint();
 }
 </script>
