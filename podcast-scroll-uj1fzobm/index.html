@@ -344,9 +344,12 @@ au.addEventListener('timeupdate',()=>{if(adOn){const d=au.duration||30,left=Math
   paint();return}
  if(onHead&&got(fu(cur))&&au.currentTime>=HP[cur]-0.3)swapToFull();if(partEnd&&au.currentTime>partEnd-3)moveOn(au.currentTime);checkCue();paint()});
 au.addEventListener('seeked',()=>{if(adOn||adDone[cur]||srcPart!==cur)return;if(au.currentTime>CUE[cur]+1.5){au.currentTime=CUE[cur]-0.04}});   // no way past an unplayed ad, whatever moved the playhead
+// Coming back from another app: show the part that is playing now.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode==='full'&&S[cur])S[cur].scrollIntoView({behavior:'instant'})});
+// At the end of a part, switch the audio first and scroll after, so it carries on even when the phone is on another app and the page cannot scroll.
 au.addEventListener('ended',()=>{if(adOn){endAd();moveOn(resumeAt!=null?resumeAt:CUE[cur]);resumeAt=null;return}if(onHead){swapToFull();return}
  done[cur]=1;if(cur>=9){want=false;ui();return}
- if(auto){mode==='full'?go(cur+1):jump(cur+1)}else{want=false;ui();upNext(true)}});
+ if(auto){jump(cur+1);if(mode==='full')S[cur].scrollIntoView({behavior:document.hidden?'instant':'smooth'})}else{want=false;ui();upNext(true)}});
 au.addEventListener('play',ui);au.addEventListener('pause',ui);
 au.addEventListener('loadedmetadata',()=>{au.playbackRate=adOn?1:RATES[ri]});au.addEventListener('play',()=>{au.playbackRate=adOn?1:RATES[ri]});
 // ---------- the article page's player features ----------
